@@ -4,6 +4,7 @@ import dotenv from 'dotenv';
 import connectDB from './config/db';
 import authRoutes from './routes/auth';
 import recipeRoutes from './routes/recipes';
+import categoryRoutes from './routes/categories';
 
 // Cargar variables de entorno
 dotenv.config();
@@ -19,6 +20,7 @@ app.use(express.urlencoded({ extended: true }));
 // Rutas
 app.use('/api/auth', authRoutes);
 app.use('/api/recipes', recipeRoutes);
+app.use('/api/categories', categoryRoutes);
 
 // Ruta de health check
 app.get('/api/health', (_req, res) => {

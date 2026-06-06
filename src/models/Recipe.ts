@@ -17,6 +17,8 @@ export interface IRecipe extends Document {
   image: string;
   prepTime: number;
   servings: number;
+  difficulty: number;
+  isPublic: boolean;
   author: mongoose.Types.ObjectId;
   createdAt: Date;
   updatedAt: Date;
@@ -63,6 +65,16 @@ const recipeSchema = new Schema<IRecipe>(
       type: Number,
       default: 1,
       min: [1, 'Debe ser al menos 1 porción'],
+    },
+    difficulty: {
+      type: Number,
+      default: 1,
+      min: [1, 'La dificultad mínima es 1'],
+      max: [10, 'La dificultad máxima es 10'],
+    },
+    isPublic: {
+      type: Boolean,
+      default: false,
     },
     author: {
       type: Schema.Types.ObjectId,

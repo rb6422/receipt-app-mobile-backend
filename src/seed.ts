@@ -3,6 +3,7 @@ import mongoose from 'mongoose';
 import connectDB from './config/db';
 import User from './models/User';
 import Recipe from './models/Recipe';
+import Category from './models/Category';
 
 dotenv.config();
 
@@ -12,17 +13,18 @@ const seedData = async (): Promise<void> => {
   // Limpiar datos existentes
   await User.deleteMany({});
   await Recipe.deleteMany({});
+  await Category.deleteMany({});
 
-  console.log('🗑️  Datos anteriores eliminados');
+  console.log('Datos anteriores eliminados');
 
   // Crear usuario demo
   const demoUser = await User.create({
     name: 'Chef Demo',
     email: 'demo@recetas.com',
-    password: 'demo123',
+    password: 'demo1234',
   });
 
-  console.log('👤 Usuario demo creado: demo@recetas.com / demo123');
+  console.log('Usuario demo creado: demo@recetas.com / demo1234');
 
   // Crear recetas de ejemplo
   const recipes = [
@@ -50,6 +52,8 @@ const seedData = async (): Promise<void> => {
       image: 'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=800',
       prepTime: 25,
       servings: 4,
+      difficulty: 3,
+      isPublic: true,
       author: demoUser._id,
     },
     {
@@ -77,6 +81,8 @@ const seedData = async (): Promise<void> => {
       image: 'https://images.unsplash.com/photo-1645112411341-6c4fd023714a?w=800',
       prepTime: 35,
       servings: 4,
+      difficulty: 5,
+      isPublic: true,
       author: demoUser._id,
     },
     {
@@ -104,6 +110,8 @@ const seedData = async (): Promise<void> => {
       image: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=800',
       prepTime: 45,
       servings: 4,
+      difficulty: 6,
+      isPublic: false,
       author: demoUser._id,
     },
     {
@@ -131,6 +139,8 @@ const seedData = async (): Promise<void> => {
       image: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=800',
       prepTime: 45,
       servings: 9,
+      difficulty: 4,
+      isPublic: true,
       author: demoUser._id,
     },
     {
@@ -157,6 +167,8 @@ const seedData = async (): Promise<void> => {
       image: 'https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?w=800',
       prepTime: 15,
       servings: 6,
+      difficulty: 2,
+      isPublic: true,
       author: demoUser._id,
     },
     {
@@ -181,16 +193,26 @@ const seedData = async (): Promise<void> => {
       image: 'https://images.unsplash.com/photo-1546173159-315724a31696?w=800',
       prepTime: 10,
       servings: 2,
+      difficulty: 1,
+      isPublic: false,
       author: demoUser._id,
     },
   ];
 
-  await Recipe.insertMany(recipes);
+  const createdRecipes = await Recipe.insertMany(recipes);
   console.log(` ${recipes.length} recetas de ejemplo creadas`);
+
+  // Create a category
+  await Category.create({
+    name: 'Favoritos de la semana',
+    owner: demoUser._id,
+    recipes: [createdRecipes[0]._id, createdRecipes[1]._id],
+  });
+  console.log(` 1 categoría de ejemplo creada`);
 
   console.log('\n Seed completado exitosamente!');
   console.log(' Login: demo@recetas.com');
-  console.log(' Password: demo123\n');
+  console.log(' Password: demo1234\n');
 
   await mongoose.disconnect();
   process.exit(0);

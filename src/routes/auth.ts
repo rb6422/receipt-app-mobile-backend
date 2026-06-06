@@ -21,8 +21,8 @@ router.post(
       .withMessage('Ingresa un email válido')
       .normalizeEmail(),
     body('password')
-      .isLength({ min: 6 })
-      .withMessage('La contraseña debe tener al menos 6 caracteres'),
+      .isLength({ min: 8 })
+      .withMessage('La contraseña debe tener al menos 8 caracteres'),
   ],
   register
 );

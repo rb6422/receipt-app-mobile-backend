@@ -9,7 +9,7 @@ export const getAllRecipes = async (req: Request, res: Response): Promise<void> 
   try {
     const { category, page = '1', limit = '20' } = req.query;
 
-    const filter: Record<string, unknown> = {};
+    const filter: Record<string, unknown> = { isPublic: true };
     if (category && category !== 'Todas') {
       filter.category = category;
     }
@@ -98,7 +98,7 @@ export const createRecipe = async (req: Request, res: Response): Promise<void> =
       return;
     }
 
-    const { title, description, ingredients, steps, category, image, prepTime, servings } =
+    const { title, description, ingredients, steps, category, image, prepTime, servings, difficulty, isPublic } =
       req.body;
 
     const recipe = await Recipe.create({
@@ -110,6 +110,8 @@ export const createRecipe = async (req: Request, res: Response): Promise<void> =
       image,
       prepTime,
       servings,
+      difficulty: difficulty || 1,
+      isPublic: isPublic !== undefined ? isPublic : false,
       author: req.userId,
     });
 
